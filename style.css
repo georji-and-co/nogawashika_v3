@@ -24,9 +24,10 @@ p, li, dd, td, th, span { word-break: normal; }
   --muted:        #7a7268;
   --white:        #ffffff;
 
+  --demo-h:   36px;
   --status-h: 42px;
   --header-h: 76px;
-  --offset:   calc(var(--status-h) + var(--header-h));
+  --offset:   calc(var(--demo-h) + var(--status-h) + var(--header-h));
   --ease:     cubic-bezier(0.19, 1, 0.22, 1);
   --sh-sm:    0 2px 12px rgba(45,80,22,.08);
   --sh-md:    0 8px 32px rgba(45,80,22,.12);
@@ -40,9 +41,22 @@ body {
   overflow-x: hidden; -webkit-font-smoothing: antialiased;
 }
 
+/* ─ DEMO BANNER ─ */
+#demo-banner {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--demo-h);
+  z-index: 1001;
+  background: #1a1a1a;
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  font-size: 11px; font-weight: 400; color: rgba(255,255,255,.6);
+  letter-spacing: .12em;
+}
+#demo-banner strong { color: #f0c040; font-weight: 500; letter-spacing: .08em; }
+#demo-banner a { color: rgba(255,255,255,.4); text-decoration: none; font-size: 10px; border: 1px solid rgba(255,255,255,.15); padding: 3px 10px; border-radius: 2px; transition: color .2s, border-color .2s; }
+#demo-banner a:hover { color: rgba(255,255,255,.8); border-color: rgba(255,255,255,.4); }
+
 /* ─ STATUS BAR ─ */
 #status-bar {
-  position: fixed; top: 0; left: 0; right: 0; height: var(--status-h);
+  position: fixed; top: var(--demo-h); left: 0; right: 0; height: var(--status-h);
   z-index: 1000; display: flex; align-items: center; justify-content: center; gap: 10px;
   font-size: 12px; font-weight: 400; letter-spacing: .1em;
   background: #4a4540; color: rgba(255,255,255,.5); /* デフォルト=closed色 */
@@ -59,7 +73,7 @@ body {
 
 /* ─ HEADER ─ */
 header {
-  position: fixed; top: var(--status-h); left: 0; right: 0; height: var(--header-h);
+  position: fixed; top: calc(var(--demo-h) + var(--status-h)); left: 0; right: 0; height: var(--header-h);
   z-index: 999; display: flex; align-items: center; justify-content: space-between; padding: 0 48px;
   transition: background .4s, box-shadow .4s;
 }
