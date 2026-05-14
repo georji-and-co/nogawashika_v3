@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>医院案内・診療内容 | 鶴ヶ島のがわ歯科</title>
+  <meta name="description" content="鶴ヶ島のがわ歯科の院長あいさつと診療内容のご案内。むし歯・歯周病・小児歯科・ホワイトニング・矯正・訪問歯科など12診療に対応。">
+  <link rel="canonical" href="https://nogawashika.example.com/clinic.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .doctor-section { background:var(--white); padding:100px 64px; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .doctor-text .section-title { font-size:clamp(26px,2.8vw,40px); margin-bottom:28px; }
+    .doctor-msg { font-size:14px; font-weight:300; color:var(--muted); line-height:2.5; margin-bottom:36px; }
+    .doctor-sign { font-family:'Shippori Mincho',serif; font-size:18px; font-weight:500; color:var(--forest); letter-spacing:.12em; }
+    .doctor-sign-sub { font-family:'Cormorant Garamond',serif; font-size:11px; font-weight:300; color:var(--muted); letter-spacing:.3em; text-transform:uppercase; display:block; margin-bottom:8px; }
+    .career { margin-top:28px; padding-top:28px; border-top:1px solid var(--cream-deep); }
+    .career-item { display:grid; grid-template-columns:80px 1fr; gap:8px 16px; margin-bottom:10px; font-size:13px; font-weight:300; }
+    .career-year { color:var(--muted); }
+    .career-desc { color:var(--ink-soft); line-height:1.8; }
+    .doctor-img-frame { width:100%; aspect-ratio:4/5; background:var(--forest-pale); border:1px solid var(--cream-deep); overflow:hidden; position:relative; }
+    .doctor-img-frame::before { content:''; position:absolute; inset:16px; border:1px solid rgba(45,80,22,.08); pointer-events:none; z-index:1; }
+    .doctor-img-frame img { width:100%; height:100%; object-fit:cover; display:block; }
+    .doc-ph { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:11px; font-weight:300; color:var(--muted); letter-spacing:.25em; text-transform:uppercase; }
+
+    .treatments-section { background:var(--cream-dark); padding:100px 64px; }
+    .treatments-section .section-title { font-size:clamp(26px,2.8vw,40px); margin-bottom:12px; }
+    .treatments-section > p { font-size:14px; font-weight:300; color:var(--muted); line-height:2.2; margin-bottom:56px; max-width:560px; }
+    .treatment-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; }
+    .treatment-card { background:var(--white); padding:32px 28px; transition:box-shadow .3s,transform .3s; cursor:default; }
+    .treatment-card:hover { box-shadow:var(--sh-md); transform:translateY(-3px); z-index:1; }
+    .t-num { font-family:'Cormorant Garamond',serif; font-size:11px; font-weight:300; color:var(--forest-light); letter-spacing:.3em; margin-bottom:12px; }
+    .t-name { font-family:'Shippori Mincho',serif; font-size:18px; font-weight:500; color:var(--forest); letter-spacing:.06em; margin-bottom:14px; }
+    .t-desc { font-size:13px; font-weight:300; color:var(--muted); line-height:2; }
+
+    @media(max-width:960px){
+      .doctor-section { grid-template-columns:1fr; padding:72px 24px; gap:48px; }
+      .doctor-photo { order:-1; }
+      .treatments-section { padding:72px 24px; }
+      .treatment-list { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+<div id="status-bar"><span class="status-dot"></span><span id="status-text">診療時間を確認しています…</span></div>
+<header id="main-header">
+  <a href="index.html" class="logo"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="var(--forest)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C9 2 7 4 7 7c0 2 1 4 2 6 .5 1 .8 2.5.5 4-.3 1.5-.5 3 .5 4 1 .8 2 .5 2 .5s1 .3 2-.5c1-1 .8-2.5.5-4-.3-1.5 0-3 .5-4 1-2 2-4 2-6 0-3-2-5-5-5z"/></svg></div><div class="logo-text"><span class="logo-jp">鶴ヶ島のがわ歯科</span><span class="logo-en">Nogawa Dental Clinic</span></div></a>
+  <nav class="hdr-nav"><a href="index.html">トップ</a><a href="clinic.html" class="active">医院案内</a><a href="facility.html">院内設備</a><a href="access.html">アクセス</a><a href="contact.html">ご予約</a></nav>
+  <div class="header-right"><a href="tel:049-292-9201" class="hdr-tel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67 2 2 0 012-2.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 6.91a16 16 0 006.18 6.18l1.32-1.32a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>049-292-9201</a><a href="https://www.v-apo.net/nogawashika/login" target="_blank" rel="noopener" class="hdr-reserve"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>WEB予約</a></div>
+  <button class="ham-btn" id="ham-btn" aria-label="メニュー"><span></span><span></span><span></span></button>
+</header>
+<nav class="nav-drawer" id="nav-drawer"><a href="index.html">トップ</a><a href="clinic.html">医院案内</a><a href="facility.html">院内・設備</a><a href="access.html">アクセス</a><a href="contact.html">ご予約・お問い合わせ</a><div class="drawer-cta"><a href="tel:049-292-9201" class="drawer-tel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67 2 2 0 012-2.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 6.91a16 16 0 006.18 6.18l1.32-1.32a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>049-292-9201</a><a href="https://www.v-apo.net/nogawashika/login" target="_blank" rel="noopener" class="drawer-reserve">WEB予約（24時間受付）</a></div></nav>
+
+<div class="page-hero">
+  <div class="page-hero-label">Clinic</div>
+  <h1>医院案内・診療内容</h1>
+  <div class="breadcrumb"><a href="index.html">トップ</a><span class="sep">›</span><span>医院案内</span></div>
+</div>
+
+<!-- 院長 -->
+<section class="doctor-section">
+  <div class="doctor-text reveal-left">
+    <p class="section-label">Doctor</p>
+    <h2 class="section-title">院長あいさつ</h2>
+    <p class="doctor-msg">こんにちは、「鶴ヶ島のがわ歯科」院長の野川 治秀です。当院では、患者さんの心に寄り添い、気軽に相談できる地域に根ざした歯医者さんを目指しております。<br><br>お口の健康は、全身の健康にも影響を与えます。単に痛みをとって終わりではなく、定期的に通っていただき、生涯にわたりお口で悩むことがないようサポートできればと考えております。<br><br>小さいお子さんにも笑顔でやさしく接し、わかりやすい説明を行ってまいります。お口のことで気になることがあれば、何でもお気軽にご相談ください。</p>
+    <div class="doctor-sign"><span class="doctor-sign-sub">Director</span>野川 治秀（のがわ はるひで）</div>
+    <div class="career">
+      <div class="career-item"><span class="career-year">2013年</span><span class="career-desc">奥羽大学歯学部卒業</span></div>
+      <div class="career-item"><span class="career-year">〜2023年</span><span class="career-desc">千葉県内の歯科医院にて勤務。埼玉県内の歯科医院にて分院長として5年勤務</span></div>
+      <div class="career-item"><span class="career-year">2024年</span><span class="career-desc">鶴ヶ島のがわ歯科 開院</span></div>
+    </div>
+  </div>
+  <div class="doctor-photo reveal-right" data-delay="1">
+    <div class="doctor-img-frame">
+      <img src="https://www.nogawashika.com/images/doctor_02.jpg" alt="院長 野川治秀" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="doc-ph" style="display:none;">Doctor Photo</div>
+    </div>
+  </div>
+</section>
+
+<!-- 診療内容 -->
+<section class="treatments-section">
+  <p class="section-label reveal">Treatments</p>
+  <h2 class="section-title reveal" data-delay="1">診療内容</h2>
+  <p class="reveal" data-delay="2">一般歯科から審美・矯正・訪問診療まで、12の診療領域に対応。お口のお悩みはなんでもご相談ください。</p>
+  <div class="treatment-list">
+    <div class="treatment-card reveal" data-delay="1"><div class="t-num">01</div><div class="t-name">むし歯治療</div><div class="t-desc">初期むし歯は経過観察で済む場合もあります。進行する前の早期治療と再発防止のアプローチで、できるだけ歯を削らない治療を行います。</div></div>
+    <div class="treatment-card reveal" data-delay="2"><div class="t-num">02</div><div class="t-name">歯周病治療</div><div class="t-desc">定期検診・クリーニング・毎日のていねいな歯磨きが欠かせません。誤嚥性肺炎や糖尿病の要因にもなるため、早めのご相談をおすすめします。</div></div>
+    <div class="treatment-card reveal" data-delay="3"><div class="t-num">03</div><div class="t-name">小児歯科</div><div class="t-desc">お子さんのペースに合わせ、充分なコミュニケーションがとれた状態で治療を進めます。乳歯からの適切なケアで将来の歯並びも守ります。</div></div>
+    <div class="treatment-card reveal" data-delay="1"><div class="t-num">04</div><div class="t-name">歯科口腔外科</div><div class="t-desc">親知らず・顎の開閉困難・口内の違和感など、お口の中のさまざまな疾患に対応しています。気になることがあればお気軽にご相談ください。</div></div>
+    <div class="treatment-card reveal" data-delay="2"><div class="t-num">05</div><div class="t-name">予防・クリーニング</div><div class="t-desc">フッ素塗布・定期検診・プロのクリーニングで病気になる前に予防。正しい歯磨き習慣の指導も行っています。</div></div>
+    <div class="treatment-card reveal" data-delay="3"><div class="t-num">06</div><div class="t-name">義歯（入れ歯）</div><div class="t-desc">患者さんのご希望をうかがい、お口にぴったり合う義歯を製作します。他院で製作した義歯の調整も承っています。</div></div>
+    <div class="treatment-card reveal" data-delay="1"><div class="t-num">07</div><div class="t-name">マウスピース製作</div><div class="t-desc">スポーツ用から睡眠時無呼吸症候群の治療用まで、精密な歯型採取によりお一人お一人のお口にぴったり合うマウスピースをお作りします。</div></div>
+    <div class="treatment-card reveal" data-delay="2"><div class="t-num">08</div><div class="t-name">審美治療・ホワイトニング</div><div class="t-desc">見た目の美しさと噛む機能のバランスを重視。オフィスホワイトニングとホームホワイトニングからお選びいただけます。</div></div>
+    <div class="treatment-card reveal" data-delay="3"><div class="t-num">09</div><div class="t-name">矯正歯科</div><div class="t-desc">子どもから大人まで対応。目立ちにくい装置もあります。バランスのよい噛み合わせと美しい歯並びを目指します。</div></div>
+    <div class="treatment-card reveal" data-delay="1"><div class="t-num">10</div><div class="t-name">根管治療</div><div class="t-desc">歯の根まで感染が広がった炎症を取り除き、抜歯せずに歯を残すための治療です。丁寧な根管処置で再発を防ぎます。</div></div>
+    <div class="treatment-card reveal" data-delay="2"><div class="t-num">11</div><div class="t-name">訪問歯科診療</div><div class="t-desc">通院が困難な方のご自宅や施設へ往診します。ポータブル機器で医院と同レベルの治療・クリーニングを提供します。</div></div>
+    <div class="treatment-card reveal" data-delay="3"><div class="t-num">12</div><div class="t-name">ヒアルロン酸・ボツリヌス</div><div class="t-desc">ほうれい線・マリオネットライン・ガミースマイル・歯ぎしりなどの改善。メスを使わない施術で効果を実感できます。</div></div>
+  </div>
+</section>
+
+<section class="cta-strip"><p class="section-label reveal">Reservation</p><h2 class="section-title reveal" data-delay="1">まずはお気軽に<br>ご予約ください</h2><p class="reveal" data-delay="2">WEB予約は24時間受け付けております。<br>お電話でのご予約もお気軽にどうぞ。</p><div class="cta-actions"><a href="https://www.v-apo.net/nogawashika/login" target="_blank" rel="noopener" class="btn-cta-w reveal" data-delay="3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>WEB予約（24時間受付）</a><a href="tel:049-292-9201" class="btn-cta-o reveal" data-delay="4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67 2 2 0 012-2.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 6.91a16 16 0 006.18 6.18l1.32-1.32a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>049-292-9201</a></div></section>
+
+<footer><div class="footer-brand"><span class="f-logo-jp">鶴ヶ島のがわ歯科</span><span class="f-logo-en">Nogawa Dental Clinic</span><p>患者さんの心に寄り添い、気軽に相談できる地域に根ざした歯医者さんを目指しています。</p></div><div class="footer-col"><h4>医院情報</h4><dl><dt>住所</dt><dd>〒350-2202<br>埼玉県鶴ヶ島市五味ヶ谷202-25</dd><dt>TEL</dt><dd><a href="tel:049-292-9201">049-292-9201</a></dd><dt>診療</dt><dd>月〜金 9:20〜18:00<br>土・日 9:20〜17:00<br>水・祝 休診</dd><dt>P</dt><dd>8台（無料）</dd></dl></div><div class="footer-col"><h4>メニュー</h4><ul class="footer-links"><li><a href="index.html">トップ</a></li><li><a href="clinic.html">医院案内・診療内容</a></li><li><a href="facility.html">院内・設備紹介</a></li><li><a href="access.html">アクセス</a></li><li><a href="contact.html">ご予約・お問い合わせ</a></li><li><a href="https://www.v-apo.net/nogawashika/login" target="_blank" rel="noopener">WEB予約</a></li></ul></div><div class="footer-bottom"><p>© 2024 鶴ヶ島のがわ歯科. All rights reserved.</p><p>Web Design by <a href="https://georji-and-co.github.io/">Georji &amp; Co.</a></p></div></footer>
+<div class="sticky-sp"><div class="sticky-sp-inner"><a href="tel:049-292-9201" class="sp-tel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="overflow:visible"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67 2 2 0 012-2.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 6.91a16 16 0 006.18 6.18l1.32-1.32a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>電話で予約</a><a href="https://www.v-apo.net/nogawashika/login" target="_blank" rel="noopener" class="sp-web"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="overflow:visible"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>WEB予約（24h）</a></div></div>
+<script src="common.js"></script>
+</body></html>
